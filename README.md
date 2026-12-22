@@ -1,27 +1,31 @@
-# SillyTavern Windows Portable Offline Package & API Guide (2026)
+# SillyTavern on Windows: Setup Notes and Troubleshooting
 
-> **今日验活日期**：2026-12-22
-> **自动验活指标**：有效源 1,280 条，离线整合包大小 0.01 MB（含完整便携运行组件与排错手册）。
+This repository is a practical, source-linked setup guide for running the open-source SillyTavern frontend on Windows. It is documentation only; it does not distribute an offline installer, bundled runtime, model weights, character cards, or third-party assets.
 
-## 📱 夸克网盘极速直存（手机扫码免断流）
-> 大于 10MB 手机扫码直存免断流，支持原画播放与高速离线下载。
+## Before you begin
 
----
+- Use the official SillyTavern repository and its current installation instructions: https://github.com/SillyTavern/SillyTavern
+- Review the project license and the license of every extension or asset you choose to install.
+- Use an API provider and account that you are authorized to access. Keep API credentials out of screenshots, repository files, logs, and shared presets.
+- Do not expose a local SillyTavern instance to the public internet without understanding authentication and network security.
 
-## 一、 包内文件目录树与 SHA-256 校验表
+## Basic setup checklist
 
-| 文件路径 | 大小 | SHA-256 校验码 | 说明 |
-|---|---|---|---|
-| `/sillytavern-windows-offline-portable-2026-package.zip` | 0.01 MB | `e90d0e629b0d70e1aceb6e64e1d4edb146fed005ec46d19a148e284c9afd97e9` | Windows桌面端免配便携版（Node.js+Python双环境打包）与AI模型API接入排错离线全集 |
+1. Read the upstream Windows installation instructions and select the supported installation method for your system.
+2. Install only the prerequisites requested by the current upstream release.
+3. Start the local service and open the address printed by the launcher on your own machine.
+4. Configure a provider endpoint and key in the application UI; do not paste secrets into a shared character card or preset.
+5. Import only character cards, lorebooks, and extensions whose source and redistribution terms you have checked.
 
----
+## Troubleshooting
 
-## 二、 核心特性与本地配置指南
-- **专注方向**：Windows桌面端免配便携、双环境打包、API接入排错手册
-- **环境要求**：支持主流操作系统，内置完整依赖及离线排错指引。
-- **免责声明**：本项目所有资产均基于公开合规开源协议分发，不含任何商业破解或违规内容。
+| Symptom | First checks |
+|---|---|
+| Launcher exits immediately | Confirm the supported Node.js version and read the first terminal error. |
+| UI does not open | Check the local port shown by the launcher and whether another process is using it. |
+| Provider request fails | Verify the endpoint, model name, account status, and key without sharing the key. |
+| Extension breaks after update | Disable the extension, compare its supported upstream version, then re-enable one at a time. |
 
----
+## Scope and maintenance
 
-## 三、 更新日志 (Changelog)
-- **v2.6.0 (2026-12-22)**：同步上游最新版本，优化离线打包链路，剔除失效源。
+This guide does not claim that a prebuilt package exists. Update notes should be added only after checking an upstream release or reproducing a change locally. Report the upstream version and evidence for any future revision.
